@@ -3,7 +3,11 @@ const codingProfiles = [
     platform: 'LeetCode',
     handle: 'M_a_y_a_n_k_3',
     url: 'https://leetcode.com/u/M_a_y_a_n_k_3/',
-    stats: [{ label: 'Solved', value: '300+' }],
+    stats: [
+      { label: 'Badge', value: 'Knight' },
+      { label: 'Rating', value: '1888' },
+      { label: 'Solved', value: '300+' },
+    ],
   },
   {
     platform: 'Codeforces',
@@ -11,8 +15,8 @@ const codingProfiles = [
     url: 'https://codeforces.com/profile/M_a_y_a_n_k23',
     stats: [
       { label: 'Rank', value: 'Specialist' },
-      { label: 'Rating', value: '1400' },
-      { label: 'Max Rating', value: '1400' },
+      { label: 'Rating', value: '1454' },
+      { label: 'Max Rating', value: '1454' },
     ],
   },
   {

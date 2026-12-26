@@ -9,7 +9,11 @@ const achievements = [
   },
   {
     title: 'Codeforces Specialist',
-    description: 'Reached Specialist rank on Codeforces with a max rating of 1400.',
+    description: 'Reached Specialist rank on Codeforces with a max rating of 1454.',
+  },
+  {
+    title: 'LeetCode Knight',
+    description: 'Reached the LeetCode Knight badge with a rating of 1888.',
   },
   {
     title: 'Decode X Finalist',
