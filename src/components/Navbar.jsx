@@ -13,7 +13,7 @@ const links = [
 const socials = [
   ['LinkedIn', 'https://linkedin.com/in/mayank-kumar-004b5b280', FaLinkedin],
   ['GitHub', 'https://github.com/Mayankkvv', FaGithub],
-  ['Codolio', 'https://codolio.com/profile/Mayank231', FaCode],
+  ['Coding Profiles', 'https://codolio.com/profile/Mayank231', FaCode],
 ]
 const ease = [0.76, 0, 0.24, 1]
 const slide = { duration: 1, ease }
@@ -135,7 +135,7 @@ export default function Navbar({ loading }) {
         {socials.map(([name, url, Icon]) => (
           <a className="navbar-social" key={name} href={url} aria-label={name} title={name}
             target="_blank" rel="noreferrer" onClick={close}>
-            <Icon />{name === 'Codolio' && <span>Codolio</span>}
+            <Icon />{Icon === FaCode && <span>{name}</span>}
           </a>
         ))}
         <button ref={toggle} className="navbar-toggle" aria-expanded={open}
