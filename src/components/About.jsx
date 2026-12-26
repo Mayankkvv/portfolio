@@ -44,14 +44,19 @@ const bioText = (
 function About() {
   return (
     <section id="about" className="about">
-      <h2 className="section-title"><RevealText text="About" /></h2>
+      <RevealText text="About" />
 
       <div className="about-bio-wrapper">
+        <aside>
+          <img src="/profile-placeholder.jpg" alt="Mayank Kumar"/>
+          <strong>Open to Internships & Opportunities</strong>
+          <p>Backend & Systems</p><p>Agentic AI Builder</p><p>Codeforces Specialist</p>
+        </aside>
         <motion.div
           className="about-bio-card"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          initial={{ opacity: 0, y: 46, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.08 }}
           transition={{ duration: 0.6 }}
           whileHover={{ y: -4 }}
         >
@@ -74,10 +79,10 @@ function About() {
           <motion.div
             key={card.title}
             className="about-card"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
+            initial={{ opacity: 0, y: 46, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.64, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.075 }}
             whileHover={{ y: -6 }}
           >
             <h3>{card.title}</h3>

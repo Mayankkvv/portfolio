@@ -6,7 +6,7 @@ import RevealText from './RevealText'
 function Timeline() {
   return (
     <section id="timeline" className="timeline-section">
-      <h2 className="section-title"><RevealText text="Timeline" /></h2>
+      <RevealText text="Timeline" />
       <div className="timeline-track">
         {timeline.map((item, i) => (
           <motion.div
@@ -14,8 +14,8 @@ function Timeline() {
             className="timeline-item"
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.64, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.075 }}
           >
             <div className="timeline-dot" />
             <div className="timeline-content">

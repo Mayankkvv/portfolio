@@ -7,16 +7,16 @@ import RevealText from './RevealText'
 function Achievements() {
   return (
     <section id="achievements" className="achievements">
-      <h2 className="section-title"><RevealText text="Achievements" /></h2>
+      <RevealText text="Achievements" />
       <div className="achievements-grid">
         {achievements.map((item, i) => (
           <motion.div
             key={item.title}
             className="achievement-card"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
+            initial={{ opacity: 0, y: 46, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.64, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.075 }}
             whileHover={{ y: -6 }}
           >
             <FaTrophy className="achievement-icon" />

@@ -6,17 +6,17 @@ import RevealText from './RevealText'
 function Experience() {
   return (
     <section id="experience" className="experience">
-      <h2 className="section-title"><RevealText text="Experience" /></h2>
+      <RevealText text="Experience" />
 
       <div className="experience-list">
         {experience.map((item, i) => (
           <motion.div
             key={item.id}
             className="experience-card"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
+            initial={{ opacity: 0, y: 46, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.64, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.075 }}
             whileHover={{ y: -6 }}
           >
             <div className="experience-card-header">

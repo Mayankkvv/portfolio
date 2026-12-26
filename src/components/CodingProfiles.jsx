@@ -15,7 +15,7 @@ const icons = {
 function CodingProfiles() {
   return (
     <section id="coding-profiles" className="coding-profiles">
-      <h2 className="section-title"><RevealText text="Coding Profiles" /></h2>
+      <RevealText text="Coding Profiles" />
       <div className="coding-profiles-grid">
         {codingProfiles.map((profile, i) => {
           const Icon = icons[profile.platform]
@@ -26,10 +26,10 @@ function CodingProfiles() {
               target="_blank"
               rel="noreferrer"
               className="profile-card"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+              initial={{ opacity: 0, y: 46, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.08 }}
+              transition={{ duration: 0.64, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.075 }}
               whileHover={{ y: -6 }}
             >
               <div className="profile-card-top">

@@ -1,67 +1,83 @@
-import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
+import useMotionPreference from '../hooks/useMotionPreference'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import projects from '../utils/projectsData'
-import useTilt from '../hooks/useTilt'
-import './Projects.css'
 import RevealText from './RevealText'
+import ProjectPreview from './ProjectPreview'
+import './Projects.css'
 
-function ProjectCard({ project, index }) {
-  const { ref, rotateX, rotateY, handleMouseMove, handleMouseLeave } = useTilt()
+const presentation = {
+  'sync-engine': ['Collaborative editor', 'storekit'],
+  'workflow-automation-platform': ['Workflow automation', 'unottr'],
+  'packet-analyzer': ['Network analysis', 'codingducks'],
+  'research-agent': ['AI research', 'gumbalup'],
+  'dynamic-pricing-engine': ['Dynamic pricing', 'peakposts'],
+  'netflix-retention-intelligence': ['Retention analytics', 'kanbi'],
+}
 
+function ProjectCard({ project, open }) {
+  const [category, wallpaper] = presentation[project.id]
+  const frame = useRef(null)
+  const strip = useRef(null)
+  const [distance, setDistance] = useState(0)
+  const [hover, setHover] = useState(false)
+  const reduced = useMotionPreference()
+
+  useEffect(() => {
+    const viewport = frame.current
+    const images = strip.current
+    const resize = new ResizeObserver(() => {
+      setDistance(Math.max(0, images.offsetHeight - viewport.clientHeight))
+    })
+    resize.observe(images)
+    resize.observe(viewport)
+    return () => resize.disconnect()
+  }, [])
+
+  const active = hover && !reduced
   return (
-    <motion.div
-      ref={ref}
-      className="project-card"
-      style={{ rotateX, rotateY, transformPerspective: 800 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-    >
-      <Link to={`/projects/${project.id}`} className="project-card-link">
-        <div className="project-image-wrapper">
-          <img src={project.image} alt={project.title} className="project-image" loading="lazy" />
-        </div>
-        <div className="project-card-body">
-          <h3>{project.title}</h3>
-          <p>{project.tagline}</p>
-          <div className="project-tech-row">
-            {project.techStack.slice(0, 4).map((tech) => (
-              <span key={tech} className="project-tech-tag">{tech}</span>
-            ))}
-          </div>
-        </div>
-      </Link>
-      <div className="project-card-links">
-        {project.github && (
-          <a href={project.github} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-            <FaGithub /> Code
-          </a>
-        )}
-        {project.demo && (
-          <a href={project.demo} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-            <FaExternalLinkAlt /> Live Demo
-          </a>
-        )}
-      </div>
-    </motion.div>
+    <button type="button" className="project-card" aria-haspopup="dialog"
+      style={{ backgroundImage: 'url(/assets/backgrounds/' + wallpaper + '.jpg)' }}
+      onClick={event => open({ project, category, trigger: event.currentTarget })}
+      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+      onFocus={event => setHover(event.target.matches(':focus-visible'))}
+      onBlur={() => setHover(false)}>
+      <span className="project-frame" ref={frame}>
+        <motion.span className="project-strip" ref={strip}
+          animate={{ y: active ? -distance : 0 }}
+          transition={{
+            duration: reduced ? 0 : active ? distance / 120 : Math.min(0.75, Math.max(0.4, distance / 340)),
+            ease: active ? 'linear' : [0.25, 1, 0.5, 1],
+          }}>
+          <img src={project.image} alt="" loading="lazy" />
+          <img src={project.architectureImage} alt="" loading="lazy" />
+        </motion.span>
+      </span>
+      <span className="project-caption">
+        <span>{project.title}</span>
+        <span className="project-category">{category}</span>
+      </span>
+    </button>
   )
 }
 
-function Projects() {
+export default function Projects() {
+  const section = useRef(null)
+  const [selection, setSelection] = useState(null)
+  const reduced = useMotionPreference()
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] })
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0])
+  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.8, 1, 1, 0.8])
+
   return (
-    <section id="projects" className="projects">
-      <h2 className="section-title"><RevealText text="Projects" /></h2>
-      <div className="projects-grid">
-        {projects.map((project, i) => (
-          <ProjectCard key={project.id} project={project} index={i} />
-        ))}
-      </div>
+    <section id="projects" className="projects" ref={section}>
+      <motion.div className="project-gallery" style={reduced ? {} : { opacity, scale }}>
+        <RevealText text="Projects" />
+        <div className="projects-grid">
+          {projects.map(project => <ProjectCard key={project.id} project={project} open={setSelection} />)}
+        </div>
+      </motion.div>
+      {selection && <ProjectPreview {...selection} dismiss={() => setSelection(null)} />}
     </section>
   )
 }
-
-export default Projects

@@ -1,11 +1,12 @@
 import { Suspense, lazy, useState, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import Atmosphere from "./animations/Atmosphere";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Loader from "./components/Loader";
 import "./App.css";
-//import { useEffect } from "react";
+import useMotionPreference from "./hooks/useMotionPreference";
 import { initAnalytics, trackPageView } from "./utils/analytics";
 
 const ProjectDetails = lazy(() => import("./pages/ProjectDetails"));
@@ -18,7 +19,9 @@ const pageVariants = {
 
 function App() {
   const location = useLocation();
-  const [loading, setLoading] = useState(true);
+  const reduced = useMotionPreference();
+  useEffect(() => { document.documentElement.dataset.motion = reduced ? "reduce" : "full"; }, [reduced]);
+  const [loading, setLoading] = useState(!reduced && location.pathname === "/");
 
   useEffect(() => {
     initAnalytics();
@@ -28,55 +31,47 @@ function App() {
     trackPageView(location.pathname);
   }, [location.pathname]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1200);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <>
-      <AnimatePresence>{loading && <Loader key="loader" />}</AnimatePresence>
+    <MotionConfig reducedMotion={reduced ? "always" : "never"}>
+      <AnimatePresence>{loading && <Loader key="loader" onComplete={() => setLoading(false)} />}</AnimatePresence>
 
-      {!loading && (
-        <>
-          <Navbar />
-          <Suspense fallback={<div className="page-loading">Loading...</div>}>
-            <AnimatePresence mode="wait">
-              <Routes location={location} key={location.pathname}>
-                <Route
-                  path="/"
-                  element={
-                    <motion.div
-                      variants={pageVariants}
-                      initial="initial"
-                      animate="animate"
-                      exit="exit"
-                      transition={{ duration: 0.35, ease: "easeInOut" }}
-                    >
-                      <Home />
-                    </motion.div>
-                  }
-                />
-                <Route
-                  path="/projects/:projectId"
-                  element={
-                    <motion.div
-                      variants={pageVariants}
-                      initial="initial"
-                      animate="animate"
-                      exit="exit"
-                      transition={{ duration: 0.35, ease: "easeInOut" }}
-                    >
-                      <ProjectDetails />
-                    </motion.div>
-                  }
-                />
-              </Routes>
-            </AnimatePresence>
-          </Suspense>
-        </>
-      )}
-    </>
+      <Atmosphere reduced={reduced} loading={loading} />
+      <Navbar loading={loading} />
+      <Suspense fallback={<div className="page-loading">Loading...</div>}>
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route
+              path="/"
+              element={
+                <motion.div
+                  variants={pageVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                >
+                  <Home loading={loading} />
+                </motion.div>
+              }
+            />
+            <Route
+              path="/projects/:projectId"
+              element={
+                <motion.div
+                  variants={pageVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                >
+                  <ProjectDetails />
+                </motion.div>
+              }
+            />
+          </Routes>
+        </AnimatePresence>
+      </Suspense>
+    </MotionConfig>
   );
 }
 

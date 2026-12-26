@@ -1,0 +1,87 @@
+.keyboard-stage {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.keyboard-stage:is(.behind-content, .behind-projects) { pointer-events: none; }
+main > section { position: relative; }
+main > section:not(.hero,.play,.contact) { padding-top: clamp(72px, 12svh, 155px); }
+
+.chapter {
+  text-align: center;
+  margin: 0 auto clamp(44px, 12svh, 125px);
+  pointer-events: none;
+  transform-origin: top center;
+}
+.scene-ready section:not(.contact) .chapter {
+  position: sticky;
+  top: 74px;
+}
+.chapter-mask {
+  width: fit-content;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  perspective: 800px;
+}
+.chapter .section-title {
+  font: 700 clamp(28px, 7.45vw, 108px)/1.16 'Unbounded Variable', sans-serif;
+  margin: 0;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+:is(.achievements,.coding-profiles) .chapter .section-title {
+  font-size: clamp(25px, 5.9vw, 86px);
+}
+.chapter p {
+  font-size: clamp(16px, 1.65vw, 24px);
+  color: #a8b5c8;
+  text-shadow: 0 1px 8px #020817;
+}
+.chapter-wipe {
+  position: absolute;
+  inset: 0;
+  background: #f8fafc;
+}
+main .experience { max-width: 1300px; padding-inline: 7vw; }
+.experience-list { position: relative; }
+main .experience-card {
+  background: #020817;
+  padding: clamp(20px, 3vw, 42px);
+  border-color: #1e293b;
+}
+.experience-card-header h3 {
+  font: 600 clamp(18px, 2vw, 30px)/1.28 'Unbounded Variable', sans-serif;
+  letter-spacing: -.03em;
+}
+.experience-card .experience-company { font-size: clamp(16px, 1.5vw, 22px); margin-top: 6px; color: #94a3b8; }
+.experience-card .experience-date { font-size: clamp(14px, 1.2vw, 18px); color: white; }
+.experience-date::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #94a3b8;
+  margin-left: 12px;
+}
+.experience-points li { font-size: clamp(15px, 1.15vw, 18px); }
+.timeline-track { --line: 1; }
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 2px;
+  background: #9dcfff;
+  box-shadow: 0 0 10px #6fa1c8;
+  transform: scaleY(var(--line));
+  transform-origin: top;
+}
+@media (max-width: 767px) {
+  .chapter { margin-bottom: 8svh; }
+  .chapter .section-title { font-size: 9vw; }
+  :is(.achievements,.coding-profiles) .chapter .section-title { font-size: 7.4vw; }
+}

@@ -1,11 +1,42 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import useMotionPreference from '../hooks/useMotionPreference'
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { FiChevronRight, FiLoader } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
+import RippleButton from "./RippleButton";
+import RevealText from "./RevealText";
 import "./Contact.css";
-import RippleButton from './RippleButton'
-import RevealText from './RevealText'
 
-function Contact() {
+const contactEmail = "mayankkumar2325@gmail.com";
+
+function trackPointer(event) {
+  const field = event.currentTarget;
+  const bounds = field.getBoundingClientRect();
+  field.style.setProperty("--mouse-x", (event.clientX - bounds.left) + "px");
+  field.style.setProperty("--mouse-y", (event.clientY - bounds.top) + "px");
+}
+
+function Field({ name, label, error, ...props }) {
+  const Control = name === "message" ? "textarea" : "input";
+  return (
+    <div className="form-field">
+      <label htmlFor={name}>{label}</label>
+      <div className="contact-glow" onPointerMove={trackPointer}>
+        <Control
+          id={name}
+          name={name}
+          required
+          aria-invalid={!!error}
+          aria-describedby={error ? name + "-error" : undefined}
+          {...props}
+        />
+      </div>
+      {error && <p className="form-error" role="alert" id={name + "-error"}>{error}</p>}
+    </div>
+  );
+}
+
+function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -28,12 +59,15 @@ function Contact() {
   };
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData(previous => ({ ...previous, [name]: value }));
+    setErrors(previous => ({ ...previous, [name]: undefined }));
+    if (status !== "sending") setStatus("idle");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (status === "sending" || !validate()) return;
 
     setStatus("sending");
     try {
@@ -55,81 +89,59 @@ function Contact() {
     }
   };
 
+  const sending = status === "sending";
+  const fieldProps = name => ({
+    name, value: formData[name], error: errors[name], onChange: handleChange, readOnly: sending,
+  });
+
   return (
-    <section id="contact" className="contact">
-      <h2 className="section-title"><RevealText text="Contact" /></h2>
-      <motion.form
-        className="contact-form"
-        onSubmit={handleSubmit}
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="form-field">
-          <label htmlFor="name">Name</label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            value={formData.name}
-            onChange={handleChange}
-          />
-          {errors.name && <span className="form-error">{errors.name}</span>}
+    <div className="contact-card">
+      <h3>Contact Form</h3>
+      <p className="contact-intro">
+        Please contact me directly at{" "}
+        <a href={"mailto:" + contactEmail}>{contactEmail.replace("@", "(at)")}</a>{" "}
+        or drop your info here.
+      </p>
+      <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={sending}>
+        <div className="contact-row">
+          <Field {...fieldProps("name")} label="Full name" placeholder="Your Name" autoComplete="name" type="text" />
+          <Field {...fieldProps("email")} label="Email Address" placeholder="you@example.com" autoComplete="email" type="email" />
         </div>
-
-        <div className="form-field">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="text"
-            value={formData.email}
-            onChange={handleChange}
-          />
-          {errors.email && <span className="form-error">{errors.email}</span>}
+        <div>
+          <Field {...fieldProps("message")} label="Your Message" placeholder="Tell me about your project" data-lenis-prevent="" />
+          <p className="contact-hint">Include your preferred contact details so I can get back to you.</p>
         </div>
-
-        <div className="form-field">
-          <label htmlFor="message">Message</label>
-          <textarea
-            id="message"
-            name="message"
-            rows="5"
-            value={formData.message}
-            onChange={handleChange}
-          />
-          {errors.message && (
-            <span className="form-error">{errors.message}</span>
-          )}
-        </div>
-
-        <RippleButton
-          as="button"
-          type="submit"
-          className="contact-submit"
-          disabled={status === "sending"}
-        >
-          {status === "sending" ? "Sending..." : "Send Message"}
+        <RippleButton type="submit" className="contact-submit" disabled={sending}>
+          {sending ? <><FiLoader aria-hidden /> Please wait</> : <>Send Message <FiChevronRight aria-hidden /></>}
         </RippleButton>
-
         {status === "success" && (
-          <motion.p
-            className="form-success"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
+          <motion.p className="form-success" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             Message sent successfully. I'll get back to you soon.
           </motion.p>
         )}
         {status === "error" && (
-          <p className="form-error-banner">
-            Something went wrong. Please try again.
-          </p>
+          <p className="form-error" role="alert">Something went wrong. Please try again.</p>
         )}
-      </motion.form>
-    </section>
+      </form>
+    </div>
   );
 }
 
-export default Contact;
+export default function Contact() {
+  const section = useRef(null);
+  const reduced = useMotionPreference();
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "end start"] });
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.8, 1, 1, 0.8]);
+
+  return (
+    <section id="contact" ref={section} className="contact">
+      <motion.div style={reduced ? {} : { opacity, scale }}>
+        <RevealText text={<>LET'S WORK<br />TOGETHER</>} />
+        <div className="contact-layout">
+          <ContactForm />
+        </div>
+      </motion.div>
+    </section>
+  );
+}

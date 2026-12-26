@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import './Skills.css'
+import { SKILLS } from '../keyboard/skills'
 import RevealText from './RevealText'
 
 const skillGroups = [
@@ -12,48 +13,21 @@ const skillGroups = [
   { category: 'Tools & Platforms', items: ['Git', 'GitHub', 'Docker', 'Postman', 'Streamlit', 'AWS', 'Vercel', 'Render'] },
 ]
 
-const marqueeSkillsRow1 = [
-  { name: 'C++', icon: '⚡' },
-  { name: 'JavaScript', icon: '🟨' },
-  { name: 'Python', icon: '🐍' },
-  { name: 'Java', icon: '☕' },
-  { name: 'React', icon: '⚛️' },
-  { name: 'Node.js', icon: '🟩' },
-  { name: 'Express', icon: '🚀' },
-  { name: 'LangChain', icon: '🔗' },
-  { name: 'CrewAI', icon: '🤖' },
-  { name: 'MongoDB', icon: '🍃' },
-  { name: 'Git', icon: '🐙' },
-  { name: 'Docker', icon: '🐳' },
-]
-
-const marqueeSkillsRow2 = [
-  { name: 'TensorFlow', icon: '🧠' },
-  { name: 'PyTorch', icon: '🔥' },
-  { name: 'Scikit-learn', icon: '📈' },
-  { name: 'REST APIs', icon: '🌐' },
-  { name: 'LangGraph', icon: '📊' },
-  { name: 'Flask', icon: '🍶' },
-  { name: 'MySQL', icon: '🐬' },
-  { name: 'AWS', icon: '☁️' },
-  { name: 'Vercel', icon: '▲' },
-  { name: 'Render', icon: '☁️' },
-  { name: 'Streamlit', icon: '📊' },
-  { name: 'Postman', icon: '🚀' },
-]
+const marqueeSkillsRow1 = SKILLS.slice(0,12)
+const marqueeSkillsRow2 = SKILLS.slice(12)
 
 function Skills() {
   return (
-    <section id="skills" className="skills">
-      <h2 className="section-title"><RevealText text="Skills" /></h2>
+    <section id="skill-list" className="skills">
+      <RevealText text="Skills" />
 
       <div className="skills-marquee-container">
         {/* Row 1: Left to Right */}
         <div className="skills-marquee-track track-ltr">
           {[...marqueeSkillsRow1, ...marqueeSkillsRow1].map((skill, index) => (
             <div key={`row1-${skill.name}-${index}`} className="skill-banner-badge">
-              <span className="badge-icon">{skill.icon}</span>
-              <span>{skill.name}</span>
+              <img width="19" height="19" src={skill.icon} alt=""/>
+              <span>{skill.label}</span>
             </div>
           ))}
         </div>
@@ -62,8 +36,8 @@ function Skills() {
         <div className="skills-marquee-track track-rtl">
           {[...marqueeSkillsRow2, ...marqueeSkillsRow2].map((skill, index) => (
             <div key={`row2-${skill.name}-${index}`} className="skill-banner-badge">
-              <span className="badge-icon">{skill.icon}</span>
-              <span>{skill.name}</span>
+              <img width="19" height="19" src={skill.icon} alt=""/>
+              <span>{skill.label}</span>
             </div>
           ))}
         </div>
@@ -74,10 +48,10 @@ function Skills() {
           <motion.div
             key={group.category}
             className="skills-card"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
+            initial={{ opacity: 0, y: 46, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.64, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.075 }}
             whileHover={{ y: -6 }}
           >
             <h3>{group.category}</h3>
