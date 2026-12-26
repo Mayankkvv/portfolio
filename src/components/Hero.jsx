@@ -28,7 +28,7 @@ function Hero({ loading }) {
           <a href="https://linkedin.com/in/mayank-kumar-004b5b280" aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedin/></a>
         </div>
       </div>
-      <a href="#skills" className="mouse" aria-label="Scroll to skills"/>
+      <a href="#skills" className="mouse" aria-label="Scroll to Tech Stack"/>
     </section>
   )
 }

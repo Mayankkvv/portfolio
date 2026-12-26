@@ -77,9 +77,10 @@ export function createKeyboardMotion(
     const mobile = window.innerWidth < 768;
     const fit = Math.min(1, window.innerWidth / window.innerHeight * 1.05);
     const [centerX, centerY, centerZ] = scene.document.camera.target;
-    const size = fit * (section === "hero" ? (mobile ? 0.8 : Math.min(0.8, window.innerWidth / window.innerHeight * 0.57)) : section === "contact" ? (mobile ? 0.75 : Math.min(0.75, window.innerWidth / window.innerHeight * 0.46)) : section === "skills" ? (mobile ? 0.88 : 1.05) : 0.95);
+    const skillsScale = Math.min(mobile ? 0.88 : 0.92, Math.max(0.4, (1 - 196 / window.innerHeight) * 1.32));
+    const size = fit * (section === "hero" ? (mobile ? 0.8 : Math.min(0.8, window.innerWidth / window.innerHeight * 0.57)) : section === "contact" ? (mobile ? 0.75 : Math.min(0.75, window.innerWidth / window.innerHeight * 0.46)) : section === "skills" ? skillsScale : 0.95);
     const right = !mobile && section === "hero" ? window.innerWidth / window.innerHeight * 1.95 : !mobile && section === "contact" ? Math.min(3.8, window.innerWidth / window.innerHeight * 2.42) : 0;
-    const up = mobile && section === "hero" ? -1.8 : section === "contact" ? -0.8 : 0;
+    const up = mobile && section === "hero" ? -1.8 : section === "contact" ? -0.8 : section === "skills" ? -420 / window.innerHeight : 0;
     return {
       // The placement origin is the keyboard's geometry center, independent of its labels.
       position: {

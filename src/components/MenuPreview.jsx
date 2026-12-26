@@ -20,7 +20,7 @@ export default function MenuPreview({ id }) {
         <div><small>Hi, I'm</small><strong>Mayank<br />Kumar</strong><small>Software Engineer</small><b>Resume</b></div>
         <MiniKeyboard />
       </>}
-      {id === 'skills' && <><strong>Explore my skills</strong><MiniKeyboard /></>}
+      {id === 'skills' && <><strong>Tech Stack</strong><MiniKeyboard /></>}
       {id === 'about' && <>
         <strong>About</strong>
         <div><img src="/profile-placeholder.jpg" alt="" /><div><b>Mayank Kumar</b><p>Backend & Systems</p><p>Agentic AI Builder</p><p>Codeforces Specialist</p></div></div>

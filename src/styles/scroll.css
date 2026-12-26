@@ -8,7 +8,7 @@
 
 .keyboard-stage:is(.behind-content, .behind-projects) { pointer-events: none; }
 main > section { position: relative; }
-main > section:not(.hero,.play,.contact) { padding-top: clamp(72px, 12svh, 155px); }
+main > section:not(.hero,.skills,.contact) { padding-top: clamp(72px, 12svh, 155px); }
 
 .chapter {
   text-align: center;

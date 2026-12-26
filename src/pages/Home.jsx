@@ -40,7 +40,8 @@ function Home({ loading }) {
         if (cancelled || window.location.hash !== '#' + anchor.id) return
         if (scroll) {
           scroll.resize()
-          scroll.scrollTo(anchor, { immediate: true })
+          // The page entrance transform temporarily shifts the measured anchor.
+          scroll.scrollTo(anchor.id === 'skills' ? anchor.offsetTop : anchor, { immediate: true })
         } else anchor.scrollIntoView()
       }))
     }
@@ -63,9 +64,8 @@ function Home({ loading }) {
         <img key={skill.name} src={skill.icon} alt="" style={{backgroundColor:skill.color}}/>
       )}</div>}
       <Hero loading={loading} />
-      <section id="skills" className="play" aria-label="Interactive skills keyboard" />
+      <Skills interactive={!reduced && status !== 'failed'} />
       <Experience />
-      <Skills />
       <About />
       <Projects />
       <Timeline />

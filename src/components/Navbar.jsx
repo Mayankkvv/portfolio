@@ -8,7 +8,7 @@ import './Navbar.css'
 
 const links = [
   ['hero', 'Home'], ['about', 'About'], ['experience', 'Experience'],
-  ['projects', 'Projects'], ['skills', 'Skills'], ['timeline', 'Timeline'], ['contact', 'Contact'],
+  ['projects', 'Projects'], ['skills', 'Tech Stack'], ['timeline', 'Timeline'], ['contact', 'Contact'],
 ]
 const socials = [
   ['LinkedIn', 'https://linkedin.com/in/mayank-kumar-004b5b280', FaLinkedin],
@@ -21,7 +21,7 @@ const slide = { duration: 1, ease }
 function currentSection() {
   const sections = Array.from(document.querySelectorAll('main > section[id]'))
   const section = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * 0.4).at(-1)
-  return section?.id === 'skill-list' ? 'skills' : section?.id
+  return section?.id
 }
 
 function Menu({ close, reduced, active }) {
@@ -47,7 +47,7 @@ function Menu({ close, reduced, active }) {
                     exit={{ y: '100%', opacity: 0, transition: reduced ? {duration: 0} : {
                       duration: 0.7, ease, delay: (title.length - index) * 0.01,
                     } }}>
-                    {letter}
+                    {letter === ' ' ? '\u00a0' : letter}
                   </motion.span>
                 ))}
               </span>

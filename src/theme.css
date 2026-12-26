@@ -2,16 +2,14 @@
 html{scroll-behavior:auto;scroll-padding-top:64px}
 body{background:linear-gradient(to top left,#000,#131724,#000) fixed}
 .sr-only{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-.projects,.contact,.play{position:relative}
-.play{pointer-events:none;text-align:center;color:#c6d2dd}
-.scene-ready .play{height:140svh;scroll-margin-top:-64px}
+.projects,.contact{position:relative}
 .section-title{font:600 clamp(24px,4vw,44px)/1.2 'Unbounded Variable';letter-spacing:-.025em}
-main :is(.about-card,.experience-card,.skills-card,.about-bio-card){border-radius:8px;box-shadow:none}
+main :is(.about-card,.experience-card,.about-bio-card){border-radius:8px;box-shadow:none}
 .about-bio-wrapper{gap:32px;align-items:center}
 .about aside{display:grid;gap:12px;color:#c6d2dd}
 .about aside img{width:100%;max-width:340px;border-radius:8px}
 .about aside strong{color:white}
-@media(max-width:767px){.about-bio-wrapper{flex-direction:column}.scene-ready .play{height:105svh}}
+@media(max-width:767px){.about-bio-wrapper{flex-direction:column}}
 html[data-motion="reduce"] body::before, html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after{animation:none!important;transition:none!important}
 html[data-motion="reduce"] .about-bio-scroll-container{overflow:auto!important}
 
@@ -42,7 +40,7 @@ html[data-theme="light"] :is(.hero h1,.hero-copy,.chapter p,.experience-date,.ex
   color: #1e293b;
   text-shadow: none;
 }
-html[data-theme="light"] :is(.experience-card,.skill-banner-badge) {
+html[data-theme="light"] .experience-card {
   border-color: #cbd5e1;
   color: #0f172a;
   background: white;

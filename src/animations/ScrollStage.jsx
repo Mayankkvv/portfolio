@@ -13,8 +13,8 @@ export default function ScrollStage({ children }) {
     const ctx = gsap.context(() => {
       // The canvas moves independently of the model's rotation and key motion.
       const transitions = [
-        ['#experience', 'top 90%', 'top 34%', -23, 1.08, 0.96],
-        ['#experience', 'top 34%', 'top -6%', -43, 0.9, 0],
+        ['.stack-grid', 'top 98%', 'top 48%', -42, 0.95, 0.85],
+        ['.stack-grid', 'top 48%', 'top 16%', -82, 0.86, 0],
         ['#projects', 'top 92%', 'top 12%', 0, 1, 1],
         ['#projects .projects-grid', 'top 90%', 'top 26%', -32, 0.84, 0],
         ['#contact', 'top 80%', 'top 14%', 0, 1, 1],
@@ -30,7 +30,7 @@ export default function ScrollStage({ children }) {
       }
 
       ScrollTrigger.create({
-        trigger: '#experience', start: 'top 40%', endTrigger: '#projects', end: 'top 60%',
+        trigger: '.stack-grid', start: 'top 65%', endTrigger: '#projects', end: 'top 60%',
         toggleClass: { targets: layer, className: "behind-content" },
       })
       ScrollTrigger.create({
