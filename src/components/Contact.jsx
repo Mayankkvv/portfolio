@@ -99,7 +99,7 @@ function ContactForm() {
       <h3>Contact Form</h3>
       <p className="contact-intro">
         Please contact me directly at{" "}
-        <a href={"mailto:" + contactEmail}>{contactEmail.replace("@", "(at)")}</a>{" "}
+        <a href={"mailto:" + contactEmail}>{contactEmail}</a>{" "}
         or drop your info here.
       </p>
       <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={sending}>

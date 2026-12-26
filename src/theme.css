@@ -4,14 +4,8 @@ body{background:linear-gradient(to top left,#000,#131724,#000) fixed}
 .sr-only{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 .projects,.contact{position:relative}
 .section-title{font:600 clamp(24px,4vw,44px)/1.2 'Unbounded Variable';letter-spacing:-.025em}
-main :is(.about-card,.experience-card,.about-bio-card){border-radius:8px;box-shadow:none}
-.about-bio-wrapper{gap:32px;align-items:center}
-.about aside{display:grid;gap:12px;color:#c6d2dd}
-.about aside img{width:100%;max-width:340px;border-radius:8px}
-.about aside strong{color:white}
-@media(max-width:767px){.about-bio-wrapper{flex-direction:column}}
+main .experience-card{border-radius:8px;box-shadow:none}
 html[data-motion="reduce"] body::before, html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after{animation:none!important;transition:none!important}
-html[data-motion="reduce"] .about-bio-scroll-container{overflow:auto!important}
 
 ::view-transition-old(root), ::view-transition-new(root) {
   animation: none;
@@ -36,7 +30,7 @@ html[data-theme="light"] .navbar {
   --nav-muted: #475569;
   --nav-panel: rgb(248 250 252 / 86%);
 }
-html[data-theme="light"] :is(.hero h1,.hero-copy,.chapter p,.experience-date,.experience-company,.about aside,.about aside strong) {
+html[data-theme="light"] :is(.hero h1,.hero-copy,.chapter p,.experience-date,.experience-company) {
   color: #1e293b;
   text-shadow: none;
 }
