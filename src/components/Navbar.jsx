@@ -54,6 +54,9 @@ function Navbar() {
           <a href="#about" onClick={closeMenu}>
             About
           </a>
+          <a href="#experience" onClick={closeMenu}>
+            Experience
+          </a>
           <a href="#projects" onClick={closeMenu}>
             Projects
           </a>

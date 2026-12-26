@@ -1,0 +1,135 @@
+.experience {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: 50px 24px;
+}
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.experience-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 28px;
+  transition: border-color 0.2s ease;
+}
+
+.experience-card:hover {
+  border-color: var(--color-accent);
+}
+
+.experience-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.experience-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.experience-company {
+  color: var(--color-accent-hover);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.experience-location {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.experience-date {
+  color: var(--color-accent-hover);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+.experience-project {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  margin-bottom: 14px;
+}
+
+.experience-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-hover);
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.experience-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.experience-points li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.experience-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.experience-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.experience-tech-tag {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .experience-card {
+    padding: 20px;
+  }
+
+  .experience-card-header {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .experience-date {
+    padding-top: 0;
+  }
+}
