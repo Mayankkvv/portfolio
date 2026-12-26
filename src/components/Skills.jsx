@@ -3,13 +3,13 @@ import './Skills.css'
 import RevealText from './RevealText'
 
 const skillGroups = [
-  { category: 'Languages', items: ['C++', 'JavaScript', 'Python', 'Java'] },
-  { category: 'Frontend', items: ['React', 'Vite', 'Framer Motion', 'CSS'] },
-  { category: 'Backend', items: ['Node.js', 'Express', 'REST APIs'] },
-  { category: 'AI', items: ['LangChain', 'LangGraph', 'CrewAI', 'Deep Learning'] },
-  { category: 'Databases', items: ['MongoDB', 'MySQL'] },
-  { category: 'DevOps', items: ['Git', 'Vercel', 'Render'] },
-  { category: 'Tools', items: ['VS Code', 'Postman', 'Docker'] },
+  { category: 'Languages', items: ['Python', 'C++', 'Java', 'JavaScript'] },
+  { category: 'Core Concepts', items: ['DSA', 'OOP', 'System Design', 'Computer Networks', 'Operating Systems', 'DBMS'] },
+  { category: 'Web Development', items: ['React.js', 'Node.js', 'Express.js', 'REST APIs', 'MERN Stack', 'Flask'] },
+  { category: 'Machine Learning', items: ['Regression', 'Classification', 'Clustering', 'Feature Engineering', 'Model Evaluation'] },
+  { category: 'AI & Frameworks', items: ['LangChain', 'LangGraph', 'CrewAI', 'TensorFlow', 'PyTorch', 'Scikit-learn'] },
+  { category: 'Databases', items: ['SQL', 'MySQL', 'MongoDB'] },
+  { category: 'Tools & Platforms', items: ['Git', 'GitHub', 'Docker', 'Postman', 'Streamlit', 'AWS', 'Vercel', 'Render'] },
 ]
 
 const marqueeSkillsRow1 = [
@@ -28,16 +28,17 @@ const marqueeSkillsRow1 = [
 ]
 
 const marqueeSkillsRow2 = [
-  { name: 'Vite', icon: '⚡' },
-  { name: 'Framer Motion', icon: '🎨' },
-  { name: 'CSS', icon: '🎨' },
+  { name: 'TensorFlow', icon: '🧠' },
+  { name: 'PyTorch', icon: '🔥' },
+  { name: 'Scikit-learn', icon: '📈' },
   { name: 'REST APIs', icon: '🌐' },
   { name: 'LangGraph', icon: '📊' },
-  { name: 'Deep Learning', icon: '🧠' },
+  { name: 'Flask', icon: '🍶' },
   { name: 'MySQL', icon: '🐬' },
+  { name: 'AWS', icon: '☁️' },
   { name: 'Vercel', icon: '▲' },
   { name: 'Render', icon: '☁️' },
-  { name: 'VS Code', icon: '💻' },
+  { name: 'Streamlit', icon: '📊' },
   { name: 'Postman', icon: '🚀' },
 ]
 

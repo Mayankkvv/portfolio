@@ -20,7 +20,7 @@ function Navbar() {
 
           <div className="navbar-social-links">
             <a
-              href="https://linkedin.com"
+              href="https://linkedin.com/in/mayank-kumar-004b5b280"
               target="_blank"
               rel="noreferrer"
               className="navbar-social-item"

@@ -9,7 +9,7 @@ const aboutCards = [
   },
   {
     title: 'Current Focus',
-    body: 'Full Stack MERN development, Machine Learning / Deep Learning, and Agentic AI systems built with LangChain, LangGraph, and CrewAI.',
+    body: 'Full Stack MERN development, Machine Learning / Deep Learning, and Agentic AI systems built with LangChain, LangGraph, and CrewAI. Recently completed a Software Engineering Internship at CODTECH IT Solutions (May 2026 – Jul 2026).',
   },
   {
     title: 'Interests',
@@ -30,7 +30,7 @@ const bioText = (
       I enjoy building software that solves real-world problems, with a strong focus on <strong className="highlight">backend development, full-stack applications, distributed systems, artificial intelligence, and computer networks</strong>. My goal is to understand how systems work internally and build solutions that are scalable, reliable, and efficient.
     </p>
     <p>
-      Over the past few years, I've dedicated myself to strengthening my fundamentals through competitive programming, hands-on projects, and continuous learning. From developing AI-powered workflow automation platforms and multithreaded networking applications to building machine learning solutions, I enjoy challenging myself with projects that push my technical skills beyond the classroom.
+      Over the past few years, I've dedicated myself to strengthening my fundamentals through competitive programming (1100+ DSA problems solved), hands-on projects, and continuous learning. During my Software Engineering Internship at CODTECH IT Solutions, I built an AI Workflow Automation Platform with MERN, Redis/BullMQ, Socket.IO, and the Groq API, cutting response latency by 95%. From multithreaded C++ packet inspection engines to machine learning solutions, I enjoy challenging myself with projects that push my technical skills beyond the classroom.
     </p>
     <p>
       I believe in writing clean, maintainable code, continuously improving my engineering skills, and approaching every problem with curiosity and persistence. Whether it's learning a new technology, debugging a complex issue, or designing a scalable system, I enjoy the process as much as the final result.

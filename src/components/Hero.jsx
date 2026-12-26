@@ -77,7 +77,7 @@ function Hero() {
             </RippleButton>
             <RippleButton
               as="a"
-              href="#"
+              href="https://linkedin.com/in/mayank-kumar-004b5b280"
               className="hero-btn"
               target="_blank"
               rel="noreferrer"
