@@ -85,6 +85,16 @@ html:not([data-theme=light]) .stack-grid :is(img[src$="/mysql.svg"], img[src$="/
   .stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
+  .key-caption.sr-only {
+    clip-path: none;
+    inset: auto 16px 9dvh;
+    width: auto;
+    height: auto;
+    text-align: center;
+    color: var(--color-text-primary);
+    pointer-events: none;
+  }
+  .key-caption strong { display: block; margin-bottom: 4px; }
   .interactive .stack-stage { height: 100dvh; }
   .stack-mask h2 { font-size: 36px; }
   .stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

@@ -46,6 +46,19 @@ export default function KeyboardScene({ maxDpr, loading }: { maxDpr: number; loa
   const dpr = useMemo<[number, number]>(() =>
     [0.5, Math.min(graphics.dpr, maxDpr)], [maxDpr, graphics.dpr]);
   const visibleLabel = useRef<string | null>(null);
+  const resetLabel = useRef<number | undefined>(undefined);
+  const showLabel = useCallback((key: KeyboardKey | null) => {
+    window.clearTimeout(resetLabel.current);
+    const previous = visibleLabel.current ?? scene.defaultLabelId;
+    const next = key?.labelId ?? scene.defaultLabelId;
+    if (previous !== next) {
+      api.current?.setNodeVisible(previous, false);
+      api.current?.setNodeVisible(next, true);
+    }
+    visibleLabel.current = key?.labelId ?? null;
+    setSelected(key?.skill ?? null);
+  }, [scene]);
+  useEffect(() => () => window.clearTimeout(resetLabel.current), []);
   const heldKeys = useRef<KeyboardKey[]>([]);
   const input = useMemo(() => createKeyInput(scene.keys, scene.columns), [scene]);
   const { counts, total, available, recordPress } = useKeyboardCounts();
@@ -77,17 +90,12 @@ export default function KeyboardScene({ maxDpr, loading }: { maxDpr: number; loa
       if (ready && !document.hidden) recordPress(key.skill.name);
       heldKeys.current.push(key);
     }
-    // latest still-held key wins; none held -> back to default prompt
-    const shown = heldKeys.current.at(-1) ?? null;
-    const labelId = shown?.labelId ?? scene.defaultLabelId;
-    if (labelId !== (visibleLabel.current ?? scene.defaultLabelId)) {
-      api.current?.setNodeVisible(visibleLabel.current ?? scene.defaultLabelId, false);
-      api.current?.setNodeVisible(labelId, true);
-    }
-    visibleLabel.current = shown?.labelId ?? null;
-    setSelected(shown?.skill ?? null);
+    // Release the physical key immediately, but keep a quick tap readable.
+    const shown = heldKeys.current.at(-1);
+    if (shown) showLabel(shown);
+    else resetLabel.current = window.setTimeout(() => showLabel(null), 3200);
     playSound(pressed);
-  }), [input, scene, playSound, markActive, ready, recordPress]);
+  }), [input, showLabel, playSound, markActive, ready, recordPress]);
 
   const onPointerEvent = useCallback((event: ScenePointerEvent) => {
     const pointer = `pointer:${event.pointerId}`;
@@ -122,11 +130,11 @@ export default function KeyboardScene({ maxDpr, loading }: { maxDpr: number; loa
     const controller = createKeyboardMotion(api.current, scene, (next) => {
       setSection(next);
       input.releaseAll();
-
+      showLabel(null);
     }, markActive);
     motion.current = controller;
     return () => { controller.dispose(); motion.current = null; };
-  }, [ready, loadVersion, scene, input, markActive]);
+  }, [ready, loadVersion, scene, input, markActive, showLabel]);
   useEffect(() => {
     motion.current?.setCounterEnabled(available);
   }, [available, ready, loadVersion, scene, input, markActive]);
@@ -184,7 +192,11 @@ export default function KeyboardScene({ maxDpr, loading }: { maxDpr: number; loa
         onError={onError}
         onEvent={onEvent}
       />
-      {section === "skills" && ready && <span className="sr-only" aria-live="polite">{selected?.label}</span>}
+      {section === "skills" && ready && (
+        <div className="key-caption sr-only" aria-live="polite" aria-atomic="true">
+          {selected && <><strong>{selected.label}</strong> {selected.shortDescription}</>}
+        </div>
+      )}
     </>
   );
 }
